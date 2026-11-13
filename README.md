@@ -35,13 +35,20 @@ Hi, I'm Qiuxia Fu, an **aspiring Data Engineer** in Stockholm. I build pipelines
 - **Benchmarked partitioning + clustering**: billed bytes for a seller-by-month query dropped ~62x (654 MB → 10.5 MB) at 100x scale
 - Daily runs via GitHub Actions with **Workload Identity Federation** (no service account keys); read-only FastAPI service on Cloud Run
 
-### 🚕 [NYC Taxi PySpark Batch Pipeline](https://github.com/Qiuxia-Fu/NYC_Taxi_PySpark_Batch)
+### 🚕 NYC Taxi Trip Data: one dataset, two iterations
+
+> **Problem:** 22.6M trip records are too large to handle comfortably in pandas. The question was not just "use Spark" but *when Spark actually helps, what makes it slow*, and what a file-based data lake still can't do.
+
+#### 1) [PySpark batch pipeline](https://github.com/Qiuxia-Fu/NYC_Taxi_PySpark_Batch)
 `PySpark` `Python` `Parquet`
-
-> **Problem:** 22.5M+ trip records are too large to handle comfortably in pandas. The question was not just "use Spark" but when Spark actually helps, and what makes it slow.
-
 - A **Bronze / Silver / Gold** PySpark pipeline with data-quality filtering, broadcast joins to reference dimensions, and Hive-partitioned Parquet output
 - A **benchmark against a memory-aware pandas baseline** on the same hardware. pandas won by 2.5x, and I traced why: a non-splittable input format, redundant logging passes and untuned shuffle partitions, not a lack of parallelism
+
+#### 2) [Databricks lakehouse](https://github.com/Qiuxia-Fu/nyc-taxi-databricks-lakehouse)
+`Databricks` `Delta Lake` `Unity Catalog` `PySpark` `Lakeflow Jobs`
+- Rebuilt the pipeline as a **Delta Lake Medallion lakehouse** with an explicit data contract and 8 quality rules; row counts **reconcile at every layer**, from 22.6M raw rows to Gold
+- Profiled **55 business-key collisions** (1 true duplicate, 54 distinct trips) to design a **deterministic surrogate key**, then built **idempotent CDC upserts with MERGE**: re-runs affect 0 rows
+- Orchestrated as a **Git-sourced Databricks Job** (bronze → silver → apply_changes → gold) with assertion-based quality gates, and **least-privilege Unity Catalog grants** by Medallion layer
 
 ### 📺 [YouTube Data ELT Pipeline](https://github.com/Qiuxia-Fu/YouTube-ELT)
 `Python` `Airflow` `Docker` `GitHub Actions` `PostgreSQL` `pytest`
