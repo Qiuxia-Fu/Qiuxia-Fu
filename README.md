@@ -68,7 +68,3 @@ For three years I managed AI training-data projects at TikTok (ByteDance) and Ma
 **Orchestration:** Apache Airflow, GitHub Actions  
 **Quality & DevOps:** dbt tests, SODA, pytest, Docker, Git, CI/CD  
 **BI:** Power BI, DAX
-
-## 🔭 What I'm Working Toward
-
-Data Engineer roles in Stockholm / Sweden. Feel free to reach out on [LinkedIn](https://www.linkedin.com/in/qiuxia-fu-109736324/) or by email at rionafu1005@gmail.com.
