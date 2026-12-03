@@ -1,17 +1,13 @@
 ## 👩‍💻 About Me
 
-Hi, I'm Qiuxia Fu, an **aspiring Data Engineer** in Stockholm. I build pipelines and warehouses that business teams can trust: data that arrives on time, stays correct, and is modeled for the questions people actually ask.
+Hi, I'm Qiuxia Fu, based in Stockholm. I work where **data, AI and delivery** meet: I build data pipelines and warehouses that business teams can trust, and I know what it takes to deliver data projects on time, with the right quality.
+
+For three years I managed AI training-data projects at TikTok (ByteDance) and Magic Data Tech. That work showed me how much good decisions depend on good data, so I went deeper into the technical side and I build my own projects as follows:
 
 **Background**
-- 🎓 M.Sc. in Information Systems, Stockholm University (Data Warehousing, Big Data with NoSQL, System Integration)
-- 💼 AI Project Manager at TikTok (ByteDance): owned delivery of AI/LLM training-data pipelines across TikTok, CapCut and Lark at 99%+ data fidelity
-- 🔨 Currently building: a Databricks Lakehouse (Delta Lake · Medallion · Unity Catalog)
-
-**How I work**
-- Tests and data-quality checks catch bad data before anyone reports on it
-- Pipelines are idempotent, so a failed run can be retried safely
-- Every model has a clear grain, so analysts get consistent answers
-- Measure first, then fix the real bottleneck
+- 💼 **AI Project Manager at TikTok (ByteDance):** owned delivery of AI/LLM training-data pipelines for TikTok, CapCut and Lark at 99%+ data fidelity; built SQL dashboards to find bottlenecks, improving delivery efficiency by 20% and cutting lead time by 5–10 days
+- 🤝 Led annotation teams and external suppliers: specifications, QA, supplier selection and negotiation (PMP-certified)
+- 🎓 **M.Sc. in Information Systems, Stockholm University** (Data Warehousing, Big Data with NoSQL, System Integration); thesis on AI-enabled GDPR compliance screening
 
 ## 🚀 Featured Projects
 
